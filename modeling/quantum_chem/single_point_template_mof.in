@@ -1,0 +1,48 @@
+&CONTROL
+    calculation = 'scf'
+    title = 'single_point_mof'
+    restart_mode ='from_scratch'
+    prefix = 'single_point_mof'
+    pseudo_dir = 'pseudo_directory'
+    outdir = './'
+    verbosity = 'low'
+/
+&SYSTEM
+    ibrav = 0
+    nat = number_of_atoms
+    ntyp = number_of_atom_types
+    tot_charge = 0
+    tot_magnetization = 24
+    ecutwfc = 80
+    ecutrho = 320
+    nspin = 2
+    occupations = 'smearing'
+    degauss = 0.02
+    smearing = 'gaussian'
+    input_dft = 'pbe'
+    vdw_corr = 'grimme-d3'
+    dftd3_version = 4
+
+/
+&ELECTRONS
+    electron_maxstep = 200
+    conv_thr         = 0.0001
+    mixing_mode      = 'local-TF'
+    mixing_beta      = 0.1
+    startingwfc      = 'random'
+/
+&IONS
+    ion_dynamics     = 'bfgs'
+/
+ATOMIC_SPECIES
+atomic_species
+
+CELL_PARAMETERS angstrom
+cell_params
+
+K_POINTS automatic
+ k-points
+
+ATOMIC_POSITIONS crystal
+atomic_positions
+

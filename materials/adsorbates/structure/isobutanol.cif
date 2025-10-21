@@ -1,0 +1,45 @@
+
+#======================================================================
+# CRYSTAL DATA
+#----------------------------------------------------------------------
+data_VESTA_phase_1
+
+_chemical_name_common                  '	Energy:       7.2420212'
+_cell_length_a                         6.711199
+_cell_length_b                         6.711199
+_cell_length_c                         6.711199
+_cell_angle_alpha                      90.000000
+_cell_angle_beta                       90.000000
+_cell_angle_gamma                      90.000000
+_cell_volume                           1.000000
+_space_group_name_H-M_alt              'P 1'
+_space_group_IT_number                 1
+
+loop_
+_space_group_symop_operation_xyz
+   'x, y, z'
+
+loop_
+   _atom_site_label
+   _atom_site_occupancy
+   _atom_site_fract_x
+   _atom_site_fract_y
+   _atom_site_fract_z
+   _atom_site_adp_type
+   _atom_site_U_iso_or_equiv
+   _atom_site_type_symbol
+   C1         1.0     0.243448     0.351587     0.509494    Uiso  ? C
+   C2         1.0     0.418643     0.489434     0.559699    Uiso  ? C
+   H1         1.0     0.252739     0.212439     0.598681    Uiso  ? H
+   H2         1.0     0.244172     0.311926     0.348703    Uiso  ? H
+   H3         1.0     0.100000     0.426048     0.545313    Uiso  ? H
+   C3         1.0     0.617355     0.383912     0.516356    Uiso  ? C
+   C4         1.0     0.401374     0.684422     0.441364    Uiso  ? C
+   H4         1.0     0.411807     0.525116     0.721460    Uiso  ? H
+   H5         1.0     0.524504     0.787561     0.481152    Uiso  ? H
+   H6         1.0     0.258373     0.760007     0.476588    Uiso  ? H
+   H7         1.0     0.407215     0.654804     0.278540    Uiso  ? H
+   O1         1.0     0.777107     0.506684     0.571155    Uiso  ? O
+   H8         1.0     0.626994     0.347833     0.354641    Uiso  ? H
+   H9         1.0     0.624046     0.243696     0.604785    Uiso  ? H
+   H10        1.0     0.900000     0.431206     0.538495    Uiso  ? H

@@ -1,0 +1,48 @@
+
+#======================================================================
+# CRYSTAL DATA
+#----------------------------------------------------------------------
+data_VESTA_phase_1
+
+_chemical_name_common                  '	Energy:      12.8409835'
+_cell_length_a                         8.519387
+_cell_length_b                         8.519387
+_cell_length_c                         8.519387
+_cell_angle_alpha                      90.000000
+_cell_angle_beta                       90.000000
+_cell_angle_gamma                      90.000000
+_cell_volume                           1.000000
+_space_group_name_H-M_alt              'P 1'
+_space_group_IT_number                 1
+
+loop_
+_space_group_symop_operation_xyz
+   'x, y, z'
+
+loop_
+   _atom_site_label
+   _atom_site_occupancy
+   _atom_site_fract_x
+   _atom_site_fract_y
+   _atom_site_fract_z
+   _atom_site_adp_type
+   _atom_site_U_iso_or_equiv
+   _atom_site_type_symbol
+   C1         1.0     0.633322     0.590567     0.531693    Uiso  ? C
+   C2         1.0     0.633896     0.429294     0.560868    Uiso  ? C
+   C3         1.0     0.500657     0.338365     0.528209    Uiso  ? C
+   H1         1.0     0.738629     0.375655     0.609010    Uiso  ? H
+   C4         1.0     0.366538     0.411019     0.465847    Uiso  ? C
+   C5         1.0     0.365984     0.572784     0.436591    Uiso  ? C
+   H2         1.0     0.262521     0.342459     0.439915    Uiso  ? H
+   C6         1.0     0.499698     0.663414     0.469478    Uiso  ? C
+   H3         1.0     0.261371     0.626903     0.388407    Uiso  ? H
+   H4         1.0     0.737330     0.658933     0.557656    Uiso  ? H
+   C7         1.0     0.502412     0.836814     0.439335    Uiso  ? C
+   H5         1.0     0.389450     0.879277     0.390175    Uiso  ? H
+   H6         1.0     0.597597     0.864737     0.354703    Uiso  ? H
+   H7         1.0     0.525401     0.900000     0.551056    Uiso  ? H
+   C8         1.0     0.501179     0.165036     0.559529    Uiso  ? C
+   H8         1.0     0.615521     0.125933     0.608593    Uiso  ? H
+   H9         1.0     0.479983     0.100000     0.448599    Uiso  ? H
+   H10        1.0     0.407661     0.135326     0.645297    Uiso  ? H

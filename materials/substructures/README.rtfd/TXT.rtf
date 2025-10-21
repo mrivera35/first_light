@@ -1,0 +1,34 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2759
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 This folder contains pre-defined substructures that are commonly found in MOFs and are often disordered due to rotational freedom. \
+\
+New substructures can be added or unnecessary substructures removed with mof_cif_cleaning.add_remove_substructure_to_library. It is recommended to use Avogadro or a similar software to perform a rudimentary geometry optimization on the molecule before adding it to the library. Substructure files should by in standard .xyz format. \
+\
+Different types of substructures are located in different directories. They are:\
+mof_linker_body: Functional groups that will usually be part of the main structure of a molecule like a ring. The default for searching for these types of substructures is to ignore hydrogens since H atoms will be in different locations based on where the substructure connects to the main molecule\
+mof_linker_functional_group: Functional groups that will probably be hanging off the main body of the molecule like a methyl or amine group. The default for searching for these types of substructures is to include hydrogens since these are usually only one or two heteroatoms.\
+solvent: Common solvent molecules that may be found in the structure\
+gas: Common gasses that may be found in the structure\
+\
+cif_utils.find_substructures() works by iterating over all atoms in a cif and looking for adjacency and interatomic distance matrices that match those recorded in these files. Therefore a limitation of this function is that substructures not in this directory will not be searched for. Of course the more substructures are searched for, the longer the function takes. To speed the function up, it is recommended to make sure that the first recorded atom in the xyz file is a non-H heteroatom since they will generally be less common than C atoms. H atoms may or may not be considered in constructing adjacency matrices for comparison depending on the \'91include_H\'92 argument. It is recommended to leave this as the default value of False since variation in connections (for example 1,4 vs 1,3 dicarboxylic acid location on a benzene) would require including all possible conformers. \
+\
+It is recommended to keep the substructures as simple as possible (i.e., structures that appear in many different linkers rather than explicitly including every possible linker). For example there is no reason to include naphthalene because this would be covered by benzene since naphthalene is just two benzene rings fused together. This strategy greatly speeds up the search, which is already somewhat slow. However, a short-coming of this approach that asymmetric fused ring linkers that are disordered by 180 degrees perpendicular to the axis of the binding motif will not recognized as disordered. For example:\
+\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 {{\NeXTGraphic Pasted Graphic 2.pdf \width1060 \height700 \appleattachmentpadding0 \appleembedtype0 \appleaqc
+}¬}\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0  vs {{\NeXTGraphic Pasted Graphic 3.pdf \width1060 \height700 \appleattachmentpadding0 \appleembedtype0 \appleaqc
+}¬}\
+A common form of disorder would be this molecule essentially overlaid on itself in these two orientations. \
+For this molecule, find_substructures would separately identify the benzene and 1,3,cyclopentdiene. The function only flags substructures as disordered if two substructures of the same type have the same center of mass. In this case, the center of mass of each substructure would be shifted enough from its reflection that it may not be flagged as disordered by remove_disordered_substructures. The function does not flag substructures of different types with the same center of mass for deletion because there is not a good way to systematically choose which substructure to keep and which to delete without likely completely changing the linker identity. The workaround would be to simply add an .xyz of this substructure to the substructures directory, but that still may not always work due to the shift in the center of mass between the two orientations. \
+\
+Note that any functional groups attached to deleted substructures will not automatically be deleted, so remove_disordered_substructures should be followed by delete_nonbound_atoms to remove any leftover floating functional groups/atoms.\
+\
+\
+\
+}
